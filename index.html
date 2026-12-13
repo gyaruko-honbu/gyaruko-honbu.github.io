@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ギャル子本部</title>
+<meta name="description" content="スタンプ、ゲーム、界隈診断。うちのぜんぶ、ここに置いとく。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ギャル子本部">
+<meta property="og:title" content="ギャル子本部">
+<meta property="og:description" content="スタンプ、ゲーム、界隈診断。うちのぜんぶ、ここに置いとく。">
+<meta property="og:url" content="https://gyaruko-honbu.github.io/">
+<meta property="og:image" content="https://gyaruko-honbu.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gyaruko-honbu.github.io/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 令和ギャルの強め。しゃべらない本人のかわりに、画面がうるさい。
+   IDEA: プリ機の落書き画面。撮った写真に、あとからペンで盛っていく。
+   PICTURE: 全身のギャル子さんに、白ペンの落書きが一筆ずつ書き込まれていく。
+   COLOUR and TYPE: ホットピンクの面、黒、クロームの銀、髪先のラベンダー、ピアスの金。Dela Gothic One／落書きはYusei Magic／本文はZen Kaku Gothic New。
+   LAYOUT: 全幅の色の帯を重ねる。ヒーローは写真が主役、文字は左下にのせる。 */
+:root{color-scheme:light dark;
+  --pink:#ff2e93;--pink2:#ff6fb5;--ink:#0a0a0a;--paper:light-dark(#fff3f8,#1a0710);
+  --text:light-dark(#1b0b13,#ffe6f2);--sub:light-dark(#5b3a49,#e9b8cf);
+  --lav:#b48cff;--gold:#e6b23a;--line:light-dark(#0a0a0a,#ffd0e6);
+  --chrome:linear-gradient(180deg,#ffffff 0%,#e9eaf0 30%,#9aa0ad 52%,#f7f7fb 58%,#c4c8d3 78%,#ffffff 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+h1,h2,h3{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,52px)}
+.hand{font-family:"Yusei Magic",sans-serif}
+.aside{margin:6px 0 0;font-size:15px;color:var(--pink);transform:rotate(1.5deg);transform-origin:left}
+.lead{font-size:17px;max-width:34em;color:var(--sub);margin:18px 0 0}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{flex:none;font-family:"Dela Gothic One";font-size:22px;line-height:1;text-decoration:none;white-space:nowrap;color:#fff;text-shadow:3px 3px 0 var(--pink);letter-spacing:.02em}
+.nav{display:flex;gap:4px;margin-left:auto}
+.menu-btn{display:none}
+.btn.etc{font:inherit;font-weight:900;cursor:pointer}
+.sheet{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;gap:14px 12px;padding:8px 14px 22px;max-height:calc(100svh - 64px);overflow-y:auto;background:var(--pink) repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);border-bottom:4px solid var(--ink)}
+.sheet[hidden]{display:none}
+.sheet-hd{grid-column:1/-1;margin:6px 0 0;font-family:"Yusei Magic";font-size:24px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.sheet a{position:relative;display:grid;grid-template-rows:auto auto auto;justify-items:center;padding:10px 8px 12px;border-radius:16px;background:var(--bg);color:var(--fg);text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r));transition:transform .12s}
+.sheet a:active{transform:rotate(0) translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.sheet .pic{width:100%;min-height:76px;display:grid;place-items:center}
+.sheet .pic img{max-height:76px;width:auto;object-fit:contain}
+.sheet a:first-of-type .pic img{height:76px;width:76px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.sheet .pic img.tall{height:116px;max-height:none;margin-top:-2px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 3px 0 #0a0a0a)}
+.sheet .q{font-family:"Dela Gothic One";font-weight:400;font-size:56px;line-height:76px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.sheet .t{font-weight:900;font-size:18px;letter-spacing:.04em;margin-top:4px}
+.sheet .s{font-family:"Yusei Magic";font-size:12px;opacity:.8}
+
+.nav a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:#2a2a2a}
+
+/* hero */
+.hero{position:relative;background:var(--pink);color:#fff;overflow:hidden;min-height:min(92vh,860px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:0 max(5vw,16px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 40%,rgba(255,255,255,.28),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px)}
+.bigword{position:absolute;left:2%;width:96%;top:36%;transform:translateY(-50%);height:auto;overflow:visible;pointer-events:none;}
+.bigword .bw{font-family:"Dela Gothic One",sans-serif;font-size:140px}
+.bw-shadow{fill:#0a0a0a;stroke:#0a0a0a;stroke-width:16px;stroke-linejoin:round}
+.bw-edge{fill:#0a0a0a;stroke:#0a0a0a;stroke-width:16px;stroke-linejoin:round}
+.bw-fill{fill:url(#chr);stroke:#fff;stroke-width:5px;stroke-linejoin:round;paint-order:stroke fill}
+.bw-hl{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.5px}
+.bw-sweep{animation:sweep 3.6s ease-in-out 1s infinite}
+@keyframes sweep{0%{transform:skewX(-20deg) translateX(0)}45%,100%{transform:skewX(-20deg) translateX(1400px)}}
+.spk{fill:#fff;stroke:#0a0a0a;stroke-width:3px;transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.hero-copy{position:relative;z-index:3;padding:0 0 clamp(40px,7vw,96px)}
+.hero h1{font-size:clamp(44px,7vw,86px);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink)}
+.hero p{font-size:clamp(17px,1.8vw,21px);font-weight:900;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:900;text-decoration:none;border:3px solid var(--ink);background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;border-color:#fff;box-shadow:4px 4px 0 #fff}
+.shot{position:relative;z-index:2;align-self:end;justify-self:center;line-height:0}
+.shot img{display:block;height:min(84vh,800px);width:auto;max-width:none;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(3px 0 0 #0a0a0a) drop-shadow(-3px 0 0 #0a0a0a) drop-shadow(0 3px 0 #0a0a0a) drop-shadow(0 -3px 0 #0a0a0a) drop-shadow(8px 8px 0 rgba(10,10,10,.85))}
+.say{position:absolute;z-index:4;left:-26%;top:10%;margin:0;width:5em;font-family:"Yusei Magic",sans-serif;font-size:clamp(28px,3vw,40px);line-height:1.15;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r,-8deg));transition:opacity .35s,transform .35s}
+.say.off{opacity:0;transform:rotate(var(--r,-8deg)) scale(.7)}
+.doodle{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+.doodle path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .7s ease-out forwards;filter:drop-shadow(2px 2px 0 rgba(10,10,10,.8))}
+.doodle text{font-family:"Yusei Magic";fill:#fff;font-size:44px;paint-order:stroke;stroke:var(--ink);stroke-width:8px;opacity:0;animation:pop .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.stamp{position:absolute;z-index:4;right:max(5vw,16px);top:28px;background:var(--ink);color:#fff;font-family:"Yusei Magic";padding:8px 16px;border-radius:12px;transform:rotate(4deg);font-size:15px}
+
+/* profile: トレカ */
+.prof{background:var(--ink);color:#fff;overflow:hidden}
+.prof h2{color:#fff;text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.tc{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;max-width:900px;margin:0 auto;border-radius:26px;padding:12px;
+  background:conic-gradient(from 200deg,#ff6fb5,#b48cff,#7fe7ff,#fff59a,#ffb3d9,#ff6fb5);
+  box-shadow:0 30px 80px rgba(255,46,147,.4),0 0 0 3px #fff inset;transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;transform-style:preserve-3d}
+.tc-in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
+.tc-pic::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;mix-blend-mode:color-dodge;opacity:.38;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,111,181,.7) 32%,rgba(255,245,154,.7) 40%,rgba(127,231,255,.7) 48%,rgba(180,140,255,.7) 56%,transparent 68%) 0 0/300% 300%,radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.8),transparent 40%);
+  animation:holo 5s ease-in-out infinite}
+.tc-pic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.6;mix-blend-mode:overlay;
+  background-image:radial-gradient(circle,#fff 0 1px,transparent 1.5px),radial-gradient(circle,#fff 0 .8px,transparent 1.2px);background-size:17px 17px,29px 29px;background-position:0 0,11px 17px;animation:glit 1.6s steps(2) infinite}
+@keyframes holo{0%{background-position:100% 100%,0 0}50%{background-position:0 0,0 0}100%{background-position:100% 100%,0 0}}
+@keyframes glit{50%{opacity:.25}}
+.tc-body{position:relative;background:linear-gradient(160deg,#fff 0%,#fff6fb 40%,#f3f0ff 70%,#fff 100%)}
+.tc-body::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,111,181,.22) 35%,rgba(255,245,154,.28) 42%,rgba(127,231,255,.24) 49%,rgba(180,140,255,.22) 56%,transparent 66%) 0 0/300% 300%;animation:holo 5s ease-in-out infinite}
+.tc-spk{position:absolute;width:34px;height:34px;z-index:5;pointer-events:none;fill:#fff;stroke:#0a0a0a;stroke-width:3px;animation:twinkle 2s ease-in-out infinite}
+.tc-pic{position:relative;background:linear-gradient(165deg,var(--pink) 0%,var(--pink2) 45%,var(--lav) 100%);min-height:100%}
+.tc-pic img{width:100%;height:100%;object-fit:cover;object-position:top;aspect-ratio:4/5}
+.tc-no{z-index:4;position:absolute;left:14px;top:12px;font-family:"Dela Gothic One";font-size:15px;color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.tc-rare{z-index:4;position:absolute;right:12px;top:12px;font-family:"Dela Gothic One";font-size:22px;padding:2px 12px;border-radius:10px;background:var(--chrome);color:var(--ink);border:2px solid var(--ink);transform:rotate(6deg)}
+.tc-quote{z-index:4;margin:0;position:absolute;left:12px;right:12px;bottom:14px;font-family:"Yusei Magic";font-size:22px;color:#fff;text-align:center;paint-order:stroke;-webkit-text-stroke:6px var(--ink);text-shadow:none}
+.tc-body{padding:22px clamp(18px,3vw,30px) 18px;display:flex;flex-direction:column}
+.tc-title{display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px}
+.tc-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 2px}
+.tc-name b{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(34px,4.6vw,48px);line-height:1}
+.tc-name span{font-weight:700;color:#7a4a60;font-size:15px}
+.tc-en{font-family:"Dela Gothic One";font-size:13px;letter-spacing:.2em;background:linear-gradient(90deg,var(--pink),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tc dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:15px;line-height:1.5}
+.tc dt,.tc dd{padding:8px 0;border-top:2px dashed #f3c2d9}
+.tc dt{font-weight:900;color:var(--pink);padding-right:16px;white-space:nowrap}
+.tc dd{margin:0;font-weight:700}
+.tc dd small{display:block;font-weight:400;color:#7a4a60;font-size:13px}
+.tc-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:700;color:#9a7486}
+.tc-foot b{font-family:"Dela Gothic One";font-weight:400;color:var(--ink)}
+
+/* stamps */
+.stamps{background:var(--paper)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+.st{flex:0 0 min(340px,82vw);scroll-snap-align:start;border:3px solid var(--line);border-radius:22px;background:light-dark(#fff,#2a0d1b);padding:18px;display:flex;flex-direction:column;gap:12px}
+.st .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st .pic{aspect-ratio:370/320;border-radius:14px;background:repeating-conic-gradient(light-dark(#ffe0ee,#3a1426) 0 25%,light-dark(#fff,#2a0d1b) 0 50%) 0 0/22px 22px;display:grid;place-items:center;overflow:hidden}
+.st .pic img{width:100%;height:100%;object-fit:contain}
+.st .price{font-weight:900;color:var(--pink);font-size:15px}
+.st h3{font-size:22px}
+.st p{margin:0;color:var(--sub);font-size:15px}
+.st .btn{align-self:flex-start;min-height:44px;font-size:15px}
+.st .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:transparent;color:var(--text);font-size:20px;font-weight:900;cursor:pointer}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+
+/* games */
+.games{background:var(--lav);color:var(--ink)}
+.games h2.pix{font-family:"DotGothic16",monospace;font-size:clamp(56px,9vw,96px);line-height:1;color:#fff;letter-spacing:.06em;
+  text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 8px 0 var(--pink),12px 12px 0 var(--ink)}
+.press{margin:0 0 14px;font-family:"DotGothic16",monospace;font-size:18px;letter-spacing:.2em;color:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.games .lead{color:#2c1650}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.tk{position:relative;background:#fff;border-radius:18px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .12s}
+a.tk:hover{transform:translate(-3px,-3px)}
+.tk small{font-weight:900;color:var(--pink);font-size:14px}
+.tk h3{font-size:25px}
+.tk p{margin:0 0 6px;font-size:15px;color:#3a2a33}
+.tk .go{margin:auto -24px 0;padding:18px 24px 0;border-top:3px dashed var(--ink);font-weight:900}
+.tk.soon{background:#f1eaff;box-shadow:none;border-style:dashed}
+
+/* kaiwai */
+.kaiwai{background:var(--ink);color:#fff;text-align:center}
+.kaiwai h2{font-size:clamp(44px,8vw,96px);color:var(--pink)}
+.kaiwai .lead{margin:18px auto 0;color:#f4c7dc}
+.grid16{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:760px;margin:44px auto 0}
+.k16{position:relative;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;perspective:600px;font:inherit}
+.k16 .f,.k16 .b{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.k16 .f{font-family:"Dela Gothic One";font-size:clamp(18px,3vw,30px);background:#1e1e1e;color:#5a5a5a;border:2px solid #2e2e2e}
+.k16:nth-child(5n+2) .f{background:var(--pink);color:#fff;border-color:var(--pink)}
+.k16 .b{transform:rotateY(180deg);background:#fff;color:var(--ink);border:2px solid var(--pink);font-weight:900;font-size:clamp(11px,1.6vw,15px);line-height:1.3;padding:4px;text-align:center}
+.k16.on .f{transform:rotateY(-180deg)}.k16.on .b{transform:rotateY(0)}
+.k16:hover .f{border-color:var(--pink)}
+.soonpill.pop{animation:pop2 .35s}
+@keyframes pop2{0%{transform:scale(.8) rotate(-4deg)}60%{transform:scale(1.12) rotate(-4deg)}}
+.soonpill{display:inline-block;margin-top:34px;font-family:"Yusei Magic";font-size:20px;background:#fff;color:var(--ink);padding:8px 22px;border-radius:999px;transform:rotate(-2deg)}
+
+/* insta + adults */
+.duo{background:var(--paper)}
+.duo .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.box{border-radius:26px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
+.box.insta{position:relative;overflow:hidden;justify-self:center;width:min(100%,380px);aspect-ratio:9/16;padding:0;gap:0;border:6px solid var(--ink);border-radius:34px;box-shadow:8px 8px 0 var(--pink);
+  background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,10,10,.85) 100%),var(--pink) repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 14px,transparent 14px 28px);color:#fff}
+.ig-top{position:absolute;z-index:3;left:14px;right:14px;top:14px;display:flex;align-items:center;gap:8px;font-size:14px}
+.ig-top img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 0;background:#fff;border:2px solid #fff}
+.ig-top span{border:1.5px solid #fff;border-radius:8px;padding:1px 10px;font-weight:700;font-size:12px}
+.ig-girl{position:absolute;z-index:1;left:50%;bottom:31%;transform:translateX(-56%);height:56%;width:auto;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 5px 0 var(--ink))}
+.ig-side{position:absolute;z-index:3;right:12px;bottom:32%;list-style:none;margin:0;padding:0;display:grid;gap:16px;justify-items:center}
+.ig-side svg{width:30px;height:30px;fill:#fff;stroke:var(--ink);stroke-width:1.5px}
+.ig-side li:first-child svg{fill:#fff}
+.ig-side small{display:block;text-align:center;font-weight:900;font-size:11px;text-shadow:1px 1px 0 var(--ink)}
+.ig-cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 20px 22px;display:flex;flex-direction:column;gap:8px}
+.box.insta h2{font-size:34px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--pink)}
+.box.insta p{margin:0;font-size:16px;font-weight:900;line-height:1.5}
+.box.insta .btn{margin-top:6px;min-height:46px;white-space:nowrap}
+.box.adult{border:3px solid var(--line)}
+.box.adult h2{font-size:clamp(28px,3.6vw,38px)}
+.box.adult p{margin:0;color:var(--sub)}
+.jobs{list-style:none;margin:4px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jobs li{border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--text)}
+.box.adult .mail{font-weight:900;color:var(--text);font-size:18px;overflow-wrap:anywhere}
+.box .btn{align-self:flex-start;margin-top:8px}
+foot,footer{display:block;background:var(--ink);color:#bbb;padding:36px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
+
+@media(max-width:860px){
+  .top{padding:10px 12px}
+  .top>.nav{display:none}
+  .menu-btn{display:block;margin-left:auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:400 15px "Dela Gothic One",sans-serif;cursor:pointer}
+  .menu-btn[aria-expanded=true]{background:#fff;color:var(--ink)}
+  .sheet{grid-template-columns:1fr 1fr;justify-content:stretch}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:0;gap:0}
+  .bigword{position:relative;left:auto;top:auto;transform:none;grid-row:1;width:100%;margin:18px 0 6px;z-index:1}
+  .shot{grid-row:2;margin-top:-4vw}
+  .shot img{height:min(52svh,470px)}
+  .hero-copy{grid-row:3;padding:18px 0 32px}
+  .hero h1{font-size:44px}
+  .hero p{margin:10px 0 18px}
+  .stamp{top:25vw;right:10px;font-size:13px}
+  .duo .wrap{grid-template-columns:1fr}
+  .tc-in{grid-template-columns:1fr}
+  .tc-pic img{aspect-ratio:1}
+  .tix{grid-template-columns:1fr}
+  .grid16{grid-template-columns:repeat(4,minmax(0,1fr))}
+  
+}
+@media(prefers-reduced-motion:reduce){.k16 .f,.k16 .b{transition:none}.soonpill.pop{animation:none}.press{animation:none}.tc,.tc-pic::after,.tc-pic::before,.tc-body::after,.tc-spk{animation:none}.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
+</style>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"b1d71bbf85199ab7c99151a263470a99"})});</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">ギャル子本部</a>
+  <nav class="nav" aria-label="ページ内"><a href="#prof">ギャル子って</a><a href="#stamps">スタンプ</a><a href="#games">ゲーム</a><a href="#kaiwai">界隈診断</a><a href="#insta">インスタ</a><a href="#adult">お仕事</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">MENU</button>
+  <nav class="sheet" id="sheet" aria-label="ページ内"><p class="sheet-hd" aria-hidden="true">どこ行く？</p><a href="#prof" style="--bg:#ff2e93;--fg:#fff;--r:-2deg"><span class="pic"><img src="img/suit-face.webp" alt="" loading="lazy"></span><span class="t">ギャル子って</span><span class="s">No.001 SSR-G</span></a><a href="#stamps" style="--bg:#fff59a;--fg:#0a0a0a;--r:2deg"><span class="pic"><img src="img/st/juken-norma.webp" alt="" loading="lazy"></span><span class="t">スタンプ</span><span class="s">LINEで買える</span></a><a href="#games" style="--bg:#7fe7ff;--fg:#0a0a0a;--r:-1.5deg"><span class="pic"><img src="img/st/nenmatsu-ikinobiru.webp" alt="" loading="lazy"></span><span class="t">ゲーム</span><span class="s">2本あそべる</span></a><a href="#kaiwai" style="--bg:#b48cff;--fg:#fff;--r:2.5deg"><span class="pic"><b class="q">?</b></span><span class="t">界隈診断</span><span class="s">準備中</span></a><a href="#insta" style="--bg:#ffb3d9;--fg:#0a0a0a;--r:-2.5deg"><span class="pic"><img class="tall" src="img/jotou.webp" alt="" loading="lazy"></span><span class="t">インスタ</span><span class="s">@sakiexp</span></a><a href="#adult" style="--bg:#fff;--fg:#0a0a0a;--r:1.5deg"><span class="pic"><img class="uke" src="img/uke.webp" alt="" loading="lazy"></span><span class="t">お仕事</span><span class="s">ご相談はこちら</span></a></nav>
+</header>
+
+<section class="hero" id="top">
+  <svg class="bigword" viewBox="0 0 1000 175" aria-hidden="true"><defs>
+<linearGradient id="chr" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="142"><stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#e4e8f2"/><stop offset=".47" stop-color="#7a8296"/><stop offset=".5" stop-color="#262a35"/><stop offset=".54" stop-color="#ffffff"/><stop offset=".72" stop-color="#c9cedb"/><stop offset=".9" stop-color="#8b92a3"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="wclip"><text x="500" y="140" text-anchor="middle" textLength="960" lengthAdjust="spacing" class="bw">GYARUKO</text></clipPath></defs>
+<text x="500" y="140" text-anchor="middle" textLength="960" lengthAdjust="spacing" class="bw bw-shadow" transform="translate(7 9)">GYARUKO</text>
+<text x="500" y="140" text-anchor="middle" textLength="960" lengthAdjust="spacing" class="bw bw-edge">GYARUKO</text>
+<text x="500" y="140" text-anchor="middle" textLength="960" lengthAdjust="spacing" class="bw bw-fill">GYARUKO</text>
+<text x="500" y="140" text-anchor="middle" textLength="960" lengthAdjust="spacing" class="bw bw-hl">GYARUKO</text>
+<g clip-path="url(#wclip)"><rect class="bw-sweep" x="-260" y="0" width="200" height="175" fill="url(#shine)" transform="skewX(-20)"/></g>
+<path class="spk" style="animation-delay:.2s" transform="translate(60 38) scale(1.1)" d="M0 -22 C3 -6 6 -3 22 0 C6 3 3 6 0 22 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -22Z"/>
+<path class="spk" style="animation-delay:1.1s" transform="translate(955 150) scale(.8)" d="M0 -22 C3 -6 6 -3 22 0 C6 3 3 6 0 22 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -22Z"/>
+<path class="spk" style="animation-delay:1.7s" transform="translate(610 22) scale(.6)" d="M0 -22 C3 -6 6 -3 22 0 C6 3 3 6 0 22 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -22Z"/>
+</svg>
+  <div class="hero-copy">
+    <h1>ギャル子本部</h1>
+    <p>しゃべんない。でも、動くと本気。<br>うちのぜんぶ、ここに置いとく。</p>
+    <div class="btns">
+      <a class="btn" href="#stamps">スタンプ見る</a>
+      <button class="btn dark etc" type="button" aria-controls="sheet" aria-expanded="false">ゲーム、診断、etc.</button>
+    </div>
+  </div>
+  <div class="shot">
+    <img src="img/suit.webp" alt="ピンクのスーツに白のトップス、名前入りの金のネックレスのギャル子さん。メガネにジト目で、腰に手を当てて紫のネイルを見せている" width="490" height="1100">
+    <p class="say" aria-live="off"><span>やば</span></p>
+  </div>
+  <div class="stamp" aria-hidden="true">本日も稼働中</div>
+</section>
+
+<section class="band prof" id="prof">
+  <div class="wrap">
+    <h2>ギャル子って、だれ。</h2>
+    <article class="tc" id="tc" aria-label="ギャル子さんのプロフィールカード">
+      <svg class="tc-spk" style="left:-14px;top:-14px" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0 -22 C3 -6 6 -3 22 0 C6 3 3 6 0 22 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -22Z"/></svg>
+      <svg class="tc-spk" style="right:-10px;bottom:30%;width:24px;height:24px;animation-delay:.7s" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0 -22 C3 -6 6 -3 22 0 C6 3 3 6 0 22 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -22Z"/></svg>
+      <svg class="tc-spk" style="left:38%;bottom:-12px;width:26px;height:26px;animation-delay:1.3s" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0 -22 C3 -6 6 -3 22 0 C6 3 3 6 0 22 C-3 6 -6 3 -22 0 C-6 -3 -3 -6 0 -22Z"/></svg>
+      <div class="tc-in">
+        <div class="tc-pic">
+          <img src="img/suit-face.webp" alt="スーツ姿でジト目のギャル子さん" loading="lazy">
+          <span class="tc-no">No.001</span>
+          <span class="tc-rare">SSR-G</span>
+          <p class="tc-quote">生き延びてえら</p>
+        </div>
+        <div class="tc-body">
+          <span class="tc-title">ギャル子本部 CEO</span>
+          <div class="tc-name"><b>ギャル子</b><span>ぎゃるこ</span></div>
+          <span class="tc-en">GYARUKO</span>
+          <dl>
+            <dt>誕生日</dt><dd>11月29日<small>いい肉の日</small></dd>
+            <dt>星座</dt><dd>肉座<small>いて座</small></dd>
+            <dt>身長</dt><dd>152cm<small>ヒール込み160cm／将来性込み180cm</small></dd>
+            <dt>界隈</dt><dd>要診断</dd>
+            <dt>好き</dt><dd>かわいいアクセ、ネイル、コンビニの新作、昼寝</dd>
+            <dt>嫌い</dt><dd>早起き、長文LINE、言い訳</dd>
+            <dt>口ぐせ</dt><dd>生き延びてえら</dd>
+            <dt>特技</dt><dd>真顔のまま全力で動く</dd>
+            <dt>推し</dt><dd>自分。と、自分の推し</dd>
+            <dt>得意科目</dt><dd>数学、哲学、体育<small>体育はダンスだけ</small></dd>
+            <dt>待ち受け</dt><dd>当たり前に自分</dd>
+          </dl>
+          <div class="tc-foot"><span>ギャル子本部 公式</span><b>2026</b></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band stamps" id="stamps">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>LINEスタンプ</h2><p class="lead">代わりに言うから、好きなだけ使って。</p><p class="aside hand">ちな、代替は「だいたい」って読むんだよ。</p></div>
+      <div class="arrows"><button type="button" data-dir="-1" aria-label="前のスタンプ">‹</button><button type="button" data-dir="1" aria-label="次のスタンプ">›</button></div>
+    </div>
+    <div class="rail" id="rail"></div>
+    <p class="note">価格は1セット¥190〜。ストアでは、ほかのシリーズも見られます。</p>
+  </div>
+</section>
+
+<section class="band games" id="games">
+  <div class="wrap">
+    <p class="press" aria-hidden="true">PRESS START</p>
+    <h2 class="pix">ゲーム</h2>
+    <p class="lead">押したらそのまま遊べるよ。<br>登録いらんし、もち無課金。</p>
+    <div class="tix">
+      <a class="tk" href="https://unsoya-saki.github.io/dubai/nenmatsu/"><small>避けゲー</small><h3>目標、年内生き延びる</h3><p>ヘルメットのギャル子さんを動かして、社畜をよける。当たったら即終了。</p><span class="go">遊ぶ</span></a>
+      <a class="tk" href="https://unsoya-saki.github.io/dubai/"><small>すごろく</small><h3>ドバイへ行こう</h3><p>起業家版の人生ゲーム。ドバイまでたどり着けるか。</p><span class="go">遊ぶ</span></a>
+      <div class="tk soon"><small>準備中</small><h3>令和ギャル語、わかる？</h3><p>全15問の4択クイズ。ミスできるのは3回まで。結果で、あんたの脳ギャル年齢が出ます。</p><span class="go">もうちょい待って</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band kaiwai" id="kaiwai">
+  <div class="wrap">
+    <h2>あんた、何界隈？</h2>
+    <p class="lead">自分の界隈、知りたくない？<br>てか、知っとこ。</p>
+    <div class="grid16"></div>
+    <span class="soonpill" aria-live="polite">ただいま仕込み中</span>
+  </div>
+</section>
+
+<section class="band duo">
+  <div class="wrap">
+    <div class="box insta" id="insta">
+      <div class="ig-top"><img src="img/jotou.webp" alt="" width="36" height="36"><b>sakiexp</b><span>フォロー</span></div>
+      <img class="ig-girl" src="img/jotou.webp" alt="上等界隈のギャル子さん。黒のクロップトップに柄のジャケット、カーゴパンツ" width="218" height="420" loading="lazy">
+      <ul class="ig-side" aria-hidden="true"><li><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.3 5.2 3.2 1.6-1.9 3-3.2 5.2-3.2 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg><small>えぐ</small></li><li><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2.5 6.6 2.5 11c0 2.2 1 4.2 2.7 5.6L4.5 21l4.6-2.4c.9.2 1.9.4 2.9.4 5.5 0 9.5-3.6 9.5-8S17.5 3 12 3z"/></svg><small>…</small></li><li><svg viewBox="0 0 24 24"><path d="M21.5 3 2.5 10.5l7 2.5 2.5 7z"/></svg></li></ul>
+      <div class="ig-cap">
+        <h2>インスタ</h2>
+        <p>フォローしてね。<br>フォロバ率えっぐい。最強。<br>うち、動いてるから応援してね♡</p>
+        <a class="btn" href="https://www.instagram.com/sakiexp/">@sakiexp 見に行く</a>
+      </div>
+    </div>
+    <div class="box adult" id="adult">
+      <h2>お仕事のご相談</h2>
+      <p>ギャル子さんとのコラボ、グッズ化、キャラクターのご使用のほか、ギャル子さん以外のご依頼もお受けしています。</p>
+      <ul class="jobs"><li>キャラクターデザイン</li><li>LINEスタンプ制作</li><li>ホームページ制作</li><li>ブラウザゲーム制作</li><li>AI画像のプロンプト作成</li><li>AI活用のご相談</li></ul>
+      <p>AI活用のご相談は、現場を支えている中小零細企業様に向けたものです。</p>
+      <p>「これやりたい」くらいのご相談でも全く問題ありません。<br>運営（運送屋 さき）がお返事させていただきます。</p>
+      <p>運営の毎日の記録は、<a href="https://note.com/saki88888888">noteで公開しています</a>。</p>
+      <p>メールには、ご依頼の内容、ご予算、ご希望の時期をお書き添えいただけますと幸いです。</p>
+      <p class="mail">gyaruko.honbu@gmail.com</p>
+      <a class="btn" href="mailto:gyaruko.honbu@gmail.com">メールで相談する</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>ギャル子本部</b><span><a href="https://note.com/saki88888888">note</a>　<a href="https://www.instagram.com/sakiexp/">Instagram</a>　<a href="https://store.line.me/stickershop/author/6736098/ja">LINEスタンプ</a></span><span>© 2026 運送屋 さき ／ ギャル子</span></div>
+</footer>
+
+<script>
+{
+  const STORE="https://store.line.me/stickershop/author/6736098/ja";
+  const sets=[
+    {name:"ギャル川柳　ギャル子さんの冬と正月",desc:"百人一首っぽい札で、ギャル子さんが真顔で一句。明けおめから福袋まで、冬とお正月の8句。",imgs:["senryu-akeome","senryu-kidoku","senryu-fukubukuro"]},
+    {name:"合格祈願♡受験生ギャル子さん",desc:"暗記中は話しかけないで。E判定でも、春に会うまでは折れない受験生。",imgs:["juken-anki","juken-norma","juken-e"]},
+    {name:"受験生に送る♡応援ギャル子さん",desc:"受験生の友だちに送る、ギャル子さんからの全力エール。",imgs:["ouen-goukaku","ouen-erasugi","ouen-shinjiteru"]},
+    {name:"年末を悟りで乗り切るギャル子さん",desc:"ヘルメットのギャル子さん。年末の現場を、悟りの境地で生き延びる。",imgs:["nenmatsu-ikinobiru","nenmatsu-akeru","nenmatsu-iki"]},
+    {name:"旦那に送る♡年末の鬼嫁ギャル子さん",desc:"年末の大掃除とボーナスの行方。言いたいことは全部これで。",imgs:["oniyome-gomi","oniyome-bounen","oniyome-bonus"]},
+    {name:"嫁に送る♡年末のクズ旦那ギャル男",desc:"鬼嫁ギャル子さんのお相手。言い訳だけは一級品。",imgs:["danna-sutenaide","danna-morau","danna-issho"]}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const rail=document.getElementById('rail');
+  rail.innerHTML=sets.map(s=>`<article class="st"><div class="pics">${s.imgs.map(i=>`<div class="pic"><img src="img/st/${esc(i)}.webp" alt="" loading="lazy"></div>`).join('')}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><span class="price">¥190</span><a class="btn" href="${STORE}">ストアで見る</a></article>`).join('');
+  document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>{
+    const w=rail.querySelector('.st').getBoundingClientRect().width+18;
+    rail.scrollBy({left:w*Number(b.dataset.dir),behavior:'smooth'});
+  }));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:300});if(e.key==='ArrowLeft')rail.scrollBy({left:-300})});
+  rail.tabIndex=0;
+  const g=document.querySelector('.grid16');
+  g.innerHTML=Array.from({length:16},()=>'<button type="button" class="k16"><span class="f">?</span><span class="b"></span></button>').join('');
+  const lines=['近日公開','まだだよ','まだだってば','まだって言ってるよね','しつこ','……','押しすぎ。指、大丈夫？','できたらインスタで言うから'];
+  const intl=['Not yet.','Todavía no.','Ainda não.','还没好。','아직이야.','Pas encore.','Noch nicht.','Non ancora.','Ещё нет.','Chưa xong.'];
+  const pill=document.querySelector('.soonpill');let n=0;
+  g.addEventListener('click',e=>{const t=e.target.closest('.k16');if(!t)return;
+    const msg=n<lines.length?lines[n]:intl[(n-lines.length)%intl.length];n++;
+    t.querySelector('.b').textContent=msg;t.classList.add('on');pill.textContent=msg;pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');
+    clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)});
+}
+
+(()=>{const c=document.getElementById('tc');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const move=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
+c.addEventListener('pointermove',move);c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})();
+
+(()=>{const b=document.querySelector('.menu-btn'),sh=document.getElementById('sheet'),etc=document.querySelector('.etc');if(!sh)return;sh.hidden=true;
+const set=o=>{sh.hidden=!o;[b,etc].forEach(x=>x&&x.setAttribute('aria-expanded',o));if(b)b.textContent=o?'CLOSE':'MENU'};
+b&&b.addEventListener('click',e=>{e.stopPropagation();set(sh.hidden)});
+etc&&etc.addEventListener('click',e=>{e.stopPropagation();set(true);scrollTo({top:0,behavior:'smooth'})});
+sh.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('click',e=>{if(!sh.hidden&&!sh.contains(e.target))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+
+(()=>{const b=document.querySelector('.say');if(!b)return;const t=b.firstElementChild;
+const L=['やば','嬉し','来てくれたんだ','ありがと','見てってね'];
+const P=[[-26,8,-8],[74,30,8],[-34,44,-6],[68,62,6],[-22,82,-5]];
+const put=k=>{b.style.left=P[k][0]+'%';b.style.top=P[k][1]+'%';b.style.setProperty('--r',P[k][2]+'deg')};put(0);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.textContent='来てくれたんだ、ありがと';return}
+let i=0;const step=()=>{b.classList.add('off');setTimeout(()=>{i=(i+1)%L.length;t.textContent=L[i];put(i);b.classList.remove('off')},450)};
+setInterval(step,2000)})();
+</script>
+</body>
+</html>
