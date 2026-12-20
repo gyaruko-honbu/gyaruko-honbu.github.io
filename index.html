@@ -208,11 +208,18 @@ a.tk:hover{transform:translate(-3px,-3px)}
 .jobs li{border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--text)}
 .box.adult .mail{font-weight:900;color:var(--text);font-size:18px;overflow-wrap:anywhere}
 .box .btn{align-self:flex-start;margin-top:8px}
+/* ほかのSNS */
+.elsewhere{background:var(--pink) repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);border-top:4px solid var(--ink);padding:clamp(36px,5vw,60px) max(5vw,16px)}
+.elsewhere .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px}
+.elsewhere h2{font-size:clamp(28px,4vw,40px);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+.sns{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.sns .btn{width:100%;justify-content:center}
 foot,footer{display:block;background:var(--ink);color:#bbb;padding:36px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 
 @media(max-width:860px){
+  .sns{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .top{padding:10px 12px}
   .top>.nav{display:none}
   .menu-btn{display:block;margin-left:auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:400 15px "Dela Gothic One",sans-serif;cursor:pointer}
@@ -368,6 +375,13 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
       <p class="mail">gyaruko.honbu@gmail.com</p>
       <a class="btn" href="mailto:gyaruko.honbu@gmail.com">メールで相談する</a>
     </div>
+  </div>
+</section>
+
+<section class="elsewhere" id="sns">
+  <div class="wrap">
+    <h2>こっちにもいる</h2>
+    <ul class="sns"><li><a class="btn" href="https://www.tiktok.com/@sakiexp">TikTok</a></li><li><a class="btn" href="https://www.youtube.com/@sakiexp">YouTube</a></li><li><a class="btn" href="https://www.threads.com/@sakiexp">Threads</a></li><li><a class="btn" href="https://www.facebook.com/1346664618535503">Facebook</a></li></ul>
   </div>
 </section>
 
